@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Blogzz
+{% endblock title %}
+
+{% block content %}
+<h1 class="text-center text-primary-emphasis mt-4 mb-4">BLOG MAIN PAGE</h1>
+
+<a class="btn btn-primary mb-5" href="{% url 'blog_create'%}">Create a blog</a>
+
+<div class="container row gap-4"> 
+    {% for blog in blogs %}
+        <div class="card h-250 d-flex flex-column" style="width: 20rem;">
+        <img src="{{blog.photo.url}}" class="card-img-top mt-2" alt="...">
+        <div class="card-body bg-body-secondary mt-2">
+            <h5 class="card-title">{{blog.title}} - {{blog.user.username}}</h5>
+            <p class="card-text">{{blog.text}}</p>
+        </div>
+        {%if blog.user == user%}
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="{% url 'blog_edit' blog.id %}" class="btn btn-primary btn-sm w-25 mt-2 mb-2">Edit</a>
+            <a href="{% url 'blog_delete' blog.id %}" class="btn btn-danger btn-sm w-25 mt-2 mb-2">Delete</a>
+        </div>
+        {%endif%}
+    </div>
+
+    {% endfor %}
+</div>
+
+{% endblock content %}
+
